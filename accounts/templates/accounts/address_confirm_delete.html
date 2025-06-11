@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}حذف آدرس{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-6 rounded shadow text-center">
+  <h2 class="text-2xl mb-4">آیا مطمئنید می‌خواهید این آدرس حذف شود؟</h2>
+  <p class="mb-4">{{ address.title }} – {{ address.postal_code }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded">بله، حذف کن</button>
+    <a href="{% url 'accounts:address_list' %}" class="px-4 py-2 bg-gray-300 rounded ml-2">خیر</a>
+  </form>
+</div>
+{% endblock %}

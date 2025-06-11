@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}آدرس‌های من{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+  <h2 class="text-2xl mb-4">آدرس‌ها</h2>
+  <a href="{% url 'accounts:address_add' %}" class="text-green-600 mb-4 inline-block">+ افزودن آدرس جدید</a>
+  <ul>
+    {% for addr in addresses %}
+    <li class="border-b py-2">
+      <p><strong>{{ addr.title }}</strong></p>
+      <p>{{ addr.street }}, {{ addr.city }}, {{ addr.country }} – {{ addr.postal_code }}</p>
+      <a href="{% url 'accounts:address_edit' addr.pk %}" class="text-blue-500 mx-1">ویرایش</a>
+      <a href="{% url 'accounts:address_delete' addr.pk %}" class="text-red-500 mx-1">حذف</a>
+    </li>
+    {% empty %}<li>هیچ آدرسی ندارید.</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow space-y-6">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="w-full lg:w-1/2">
+      <img src="{{ product.image.url }}" alt="{{ product.title }}"
+           class="w-full h-auto rounded">
+    </div>
+    <div class="w-full lg:w-1/2 flex flex-col space-y-4">
+      <h1 class="text-2xl font-bold">{{ product.title }}</h1>
+      <p class="text-gray-600">{{ product.short_description }}</p>
+      <p class="font-bold text-xl text-green-600">{{ product.price }} تومان</p>
+
+      <!-- تعداد -->
+      <div class="flex items-center space-x-2 rtl:space-x-reverse">
+        <button id="decrease" class="px-3 py-1 bg-gray-200 rounded-l">-</button>
+        <input type="text" id="quantity" value="1" readonly class="w-12 text-center border-t border-b">
+        <button id="increase" class="px-3 py-1 bg-gray-200 rounded-r">+</button>
+      </div>
+
+      <button onclick="addToCart()" 
+              class="py-2 bg-green-600 text-white rounded w-full">
+        افزودن به سبد خرید
+      </button>
+
+      <p class="text-sm text-gray-500">
+        وضعیت موجودی: 
+        {% if product.is_in_stock %}فقط {{ product.stock }} عدد موجود است{% else %}ناموجود{% endif %}
+      </p>
+
+      <p class="text-sm">
+        دسته‌بندی:
+        <a href="{{ product.category.get_absolute_url }}"
+           class="text-blue-600 hover:underline">{{ product.category.name }}</a>
+      </p>
+
+      <p class="text-sm mt-2 leading-relaxed">{{ product.description|linebreaks }}</p>
+    </div>
+  </div>
+
+  <!-- محصولات مرتبط -->
+  {% if related %}
+  <div>
+    <h2 class="text-xl font-semibold mb-4">محصولات مرتبط</h2>
+    <div class="flex overflow-x-auto space-x-4 rtl:space-x-reverse">
+      {% for r in related %}
+      <div class="min-w-[160px] bg-white p-2 rounded shadow flex-shrink-0">
+        <a href="{{ r.get_absolute_url }}">
+          <img src="{{ r.image.url }}" alt="{{ r.title }}"
+               class="w-full h-32 object-cover rounded">
+          <p class="mt-2 text-center text-sm">{{ r.title }}</p>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  const qtyInput = document.getElementById('quantity');
+  document.getElementById('increase').addEventListener('click', () => {
+    let v = parseInt(qtyInput.value);
+    if (v < {{ product.stock }}) qtyInput.value = v + 1;
+  });
+  document.getElementById('decrease').addEventListener('click', () => {
+    let v = parseInt(qtyInput.value);
+    if (v > 1) qtyInput.value = v - 1;
+  });
+  function addToCart() {
+    const qty = qtyInput.value;
+    window.location.href = "{% url 'cart:add' product.pk %}?qty=" + qty;
+  }
+</script>
+{% endblock %}

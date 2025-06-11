@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}فروشگاه{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+  
+  <!-- سایدبار فیلتر -->
+  <aside class="lg:col-span-1 bg-white p-4 rounded shadow">
+    <h3 class="text-xl mb-4">فیلترها</h3>
+    <form method="get" class="space-y-4">
+      <div>
+        {{ form.q }}
+      </div>
+      <div>
+        <label for="sort" class="block text-sm mb-1">مرتب‌سازی:</label>
+        {{ form.sort }}
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">برند</h4>
+        {% for brand in brands %}
+          <a href="?category={{ brand.slug }}"
+             class="block mb-1 hover:underline text-sm text-gray-700">
+            {{ brand.name }}
+          </a>
+        {% endfor %}
+      </div>
+      <button type="submit" class="mt-4 w-full py-2 bg-blue-600 text-white rounded">
+        اعمال فیلتر
+      </button>
+    </form>
+  </aside>
+
+  <!-- لیست محصولات -->
+  <section class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+    {% for p in products %}
+      <div class="bg-white p-4 rounded shadow flex flex-col">
+        <a href="{{ p.get_absolute_url }}">
+          <img src="{{ p.image.url }}" alt="{{ p.title }}" class="w-full h-48 object-cover rounded">
+        </a>
+        <div class="mt-2 flex-1 flex flex-col">
+          <a href="{{ p.get_absolute_url }}" class="font-semibold text-lg">{{ p.title }}</a>
+          <p class="text-gray-600 text-sm mt-1">{{ p.short_description }}</p>
+          <p class="mt-auto font-bold text-xl text-green-600 mt-2">{{ p.price }} تومان</p>
+          <a href="{{ p.get_absolute_url }}"
+             class="mt-2 inline-block text-blue-600 hover:underline text-sm">جزئیات</a>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center col-span-full">محصولی یافت نشد.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

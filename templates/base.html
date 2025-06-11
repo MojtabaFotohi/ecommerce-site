@@ -1,11 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fa">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}MainApp{% endblock %}</title>
-  <!-- Tailwind CDN -->
+
+  <!-- فایل CSS عمومی (فونت وزیر و تنظیمات پایه) -->
+  <link rel="stylesheet" href="{% static 'css/globals.css' %}">
+
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
   {% block head %}{% endblock %}
 </head>
 <body class="bg-gray-100 text-gray-800">
