@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+  <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-64 object-cover rounded mb-4">
+  <h1 class="text-2xl font-bold mb-4">{{ post.title }}</h1>
+  
+  <div class="text-sm text-gray-500 mb-6 flex justify-between">
+    <span>نویسنده: {{ post.author }}</span>
+    <span>{{ post.created_at|date:"Y/m/d" }}</span>
+  </div>
+
+  <div class="prose prose-sm sm:prose-base prose-p:text-justify text-gray-800 leading-relaxed">
+    {{ post.body|linebreaks }}
+  </div>
+
+  {% if post.category %}
+    <div class="mt-6 text-sm text-gray-600">
+      دسته‌بندی: <span class="font-semibold">{{ post.category.title }}</span>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

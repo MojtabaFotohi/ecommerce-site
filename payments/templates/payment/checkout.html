@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}تسویه حساب{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow mt-10">
+  <h2 class="text-2xl font-bold mb-6">تسویه حساب</h2>
+
+  {% if error %}
+    <p class="text-red-600 mb-4">{{ error }}</p>
+  {% endif %}
+
+  <div class="mb-6">
+    <h3 class="text-xl font-semibold mb-2">سبد خرید شما</h3>
+    <ul>
+      {% for item in cart %}
+        <li class="flex justify-between border-b py-2">
+          <span>{{ item.product.title }} ({{ item.quantity }})</span>
+          <span>{{ item.price|intcomma }} تومان</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="text-right mt-4 font-bold">مجموع: {{ cart.get_total_price|intcomma }} تومان</p>
+  </div>
+
+  <form method="post" class="mb-6">
+    {% csrf_token %}
+    <h3 class="text-xl font-semibold mb-2">انتخاب آدرس</h3>
+    {% if addresses %}
+      {% for addr in addresses %}
+        <label class="block mb-2 cursor-pointer">
+          <input type="radio" name="address" value="{{ addr.id }}" class="mr-2">
+          {{ addr.full_address }}
+        </label>
+      {% endfor %}
+    {% else %}
+      <p>شما هنوز آدرسی ثبت نکرده‌اید.</p>
+    {% endif %}
+
+    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded mt-4">
+      ادامه به پرداخت
+    </button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}سفارشات من{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto">
+  <h1 class="text-xl font-bold mb-6">تاریخچه سفارشات</h1>
+
+  {% for order in orders %}
+    <div class="bg-white rounded-xl shadow p-4 mb-6">
+      <div class="flex justify-between mb-2">
+        <span>شماره سفارش: {{ order.id }}</span>
+        <span class="text-sm text-gray-500">{{ order.created_at|date:"Y/m/d" }}</span>
+      </div>
+      <div class="text-sm mb-2">وضعیت: <span class="font-semibold">{{ order.get_status_display }}</span></div>
+      <div class="text-sm mb-2">مبلغ کل: {{ order.total_price|intcomma }} تومان</div>
+      <div class="text-sm mb-4">پرداخت شده: {{ order.is_paid|yesno:"بله,خیر" }}</div>
+      <ul class="text-sm list-disc pr-5">
+        {% for item in order.items.all %}
+          <li>{{ item.product.title }} ({{ item.quantity }} عدد - {{ item.price|intcomma }} تومان)</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% empty %}
+    <p class="text-gray-600">هیچ سفارشی ثبت نکرده‌اید.</p>
+  {% endfor %}
+</section>
+{% endblock %}

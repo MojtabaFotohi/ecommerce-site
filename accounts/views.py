@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
-from django.urls import reverse
 from .forms import SignUpForm, LoginForm, ProfileForm, AddressForm
-from .models import Address
+from .models import Address, UserProfile
+from django.contrib import messages
+
 
 def signup_view(request):
     if request.method == 'POST':
@@ -29,16 +30,16 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
+    messages.success(request, 'با موفقیت از حساب خود خارج شدید.')
     return redirect('pages:home')
 
 @login_required
 def profile_view(request):
     user = request.user
-    profile = user.userprofile
+    profile = UserProfile.objects.get_or_create(user=user)[0]
     addresses = user.addresses.all()
-    # فرض می‌کنیم اپ orders و payments viewها را دارند:
-    orders = user.orders.all()      # related_name در Order: 'orders'
-    payments = user.payment_set.all()
+    orders = user.orders.all()
+    payments = user.payments.all()
     return render(request, 'accounts/profile.html', {
         'profile': profile,
         'addresses': addresses,
@@ -48,7 +49,8 @@ def profile_view(request):
 
 @login_required
 def profile_edit_view(request):
-    profile = request.user.userprofile
+    user = request.user
+    profile = UserProfile.objects.get_or_create(user=user)[0]
     if request.method == 'POST':
         form = ProfileForm(request.POST, instance=profile)
         if form.is_valid():

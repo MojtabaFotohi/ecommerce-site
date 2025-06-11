@@ -2,24 +2,36 @@
 <!DOCTYPE html>
 <html lang="fa">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}MainApp{% endblock %}</title>
 
   <!-- فایل CSS عمومی (فونت وزیر و تنظیمات پایه) -->
-  <link rel="stylesheet" href="{% static 'css/globals.css' %}">
+  <link rel="stylesheet" href="{% static 'css/globals.css' %}" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <style>
+    /* تنظیمات برای چسبیدن فوتر به پایین صفحه */
+    html, body {
+      height: 100%;
+    }
+  </style>
+
   {% block head %}{% endblock %}
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body class="bg-gray-100 text-gray-800 flex flex-col min-h-screen">
+
   <!-- Navbar -->
   <nav class="bg-white shadow p-4">
     <div class="container mx-auto flex justify-between">
-      <a href="{% url 'pages:home' %}" class="font-bold text-xl">MainApp</a>
       <div>
+      <a href="{% url 'pages:home' %}" class="font-bold text-xl">MainApp</a>
+      <a href="{% url 'cart:detail' %}" class="mx-2 bg-red-500 p-4 rounded">سبد خرید</a>
+      </div>
+      <div>
+        <a href="{% url 'pages:home' %}" class="mx-2">خانه</a>
         <a href="{% url 'products:product_list' %}" class="mx-2">فروشگاه</a>
         <a href="{% url 'blog:post_list' %}" class="mx-2">وبلاگ</a>
         <a href="{% url 'pages:about' %}" class="mx-2">درباره ما</a>
@@ -27,23 +39,28 @@
       </div>
       <div>
         {% if user.is_authenticated %}
-          <a href="{% url 'accounts:profile' %}" class="mx-2">پروفایل</a>
-          <a href="{% url 'logout' %}" class="mx-2">خروج</a>
+          <a href="{% url 'accounts:profile' %}" class="mx-2 bg-sky-500 p-4 rounded"> {{request.user.username}} پروفایل  </a>
         {% else %}
           <a href="{% url 'login' %}" class="mx-2">ورود</a>
           <a href="{% url 'accounts:signup' %}" class="mx-2">ثبت‌نام</a>
         {% endif %}
-        <a href="{% url 'cart:detail' %}" class="mx-2">سبد خرید</a>
       </div>
     </div>
   </nav>
 
-  <main class="container mx-auto py-6">
+
+
+  <!-- main: این بخش flex-grow می‌گیرد تا فضای میانه را پر کند -->
+  <main class="container mx-auto py-6 flex-grow">
     {% block content %}{% endblock %}
   </main>
 
+
+  
+  <!-- footer: بدون تغییر -->
   <footer class="bg-white border-t p-4 text-center">
     © 2025 MainApp. All rights reserved.
   </footer>
+
 </body>
 </html>

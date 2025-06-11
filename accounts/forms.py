@@ -11,18 +11,21 @@ class SignUpForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ('username', 'email', 'phone', 'password1', 'password2')
+        fields = ('username', 'email', 'password1', 'password2')
 
     def save(self, commit=True):
         user = super().save(commit=False)
         user.email = self.cleaned_data['email']
         if commit:
             user.save()
-            UserProfile.objects.create(user=user, phone=self.cleaned_data['phone'])
+            # به جای ایجاد UserProfile، فقط phone رو آپدیت می‌کنیم
+            profile, created = UserProfile.objects.get_or_create(user=user)
+            profile.phone = self.cleaned_data['phone']
+            profile.save()
         return user
 
 class LoginForm(AuthenticationForm):
-    username = forms.CharField(label="شماره موبایل", max_length=20)
+    username = forms.CharField(label="نام کاربری", max_length=150)
 
 class ProfileForm(forms.ModelForm):
     class Meta:
