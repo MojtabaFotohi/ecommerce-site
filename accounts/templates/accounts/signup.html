@@ -1,6 +1,94 @@
 {% extends 'base.html' %}
 {% block title %}ثبت‌نام{% endblock %}
 {% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#D2D0A0] to-[#9EBC8A] p-4">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 transform transition-all hover:scale-[1.02] duration-300">
+    <h2 class="text-3xl font-bold text-center text-[#537D5D] mb-6">ثبت‌نام</h2>
+    <form method="post" novalidate class="space-y-6">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="relative">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.errors %}
+            <div class="text-red-500 text-sm mt-1">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="w-full py-3 bg-[#537D5D] text-[#D2D0A0] rounded-lg font-semibold hover:bg-[#73946B] hover:scale-105 transition-all duration-300">
+        ثبت‌نام
+      </button>
+    </form>
+    <p class="text-center text-[#73946B] mt-4 text-sm">
+      قبلاً حساب کاربری دارید؟ <a href="{% url 'login' %}" class="underline hover:text-[#9EBC8A]">وارد شوید</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #9EBC8A;
+    border-radius: 0.5rem;
+    background-color: #F8FAF2;
+    color: #537D5D;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #73946B;
+    box-shadow: 0 0 0 3px rgba(158, 188, 138, 0.2);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #537D5D;
+    font-weight: 500;
+  }
+</style>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends 'base.html' %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
 <div class="max-w-md mx-auto bg-white p-6 rounded shadow">
   <h2 class="text-2xl mb-4">ثبت‌نام</h2>
   <form method="post" novalidate>
@@ -16,4 +104,4 @@
     <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded">ثبت‌نام</button>
   </form>
 </div>
-{% endblock %}
+{% endblock %} {% endcomment %}
