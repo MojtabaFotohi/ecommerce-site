@@ -24,7 +24,7 @@ class Post(models.Model):
     category = models.ForeignKey(BlogCategory, on_delete=models.SET_NULL, null=True, blank=True)
     body = models.TextField()
     excerpt = models.TextField(blank=True)
-    image = models.ImageField(upload_to='blog_images/')
+    image = models.ImageField(upload_to='blog/blog_images/')
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

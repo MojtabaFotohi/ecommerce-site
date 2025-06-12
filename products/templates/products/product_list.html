@@ -1,8 +1,12 @@
+{# products/templates/products/product_list.html #}
 {% extends 'base.html' %}
+{% load static %}
+
 {% block title %}فروشگاه{% endblock %}
+
 {% block content %}
 <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-  
+
   <!-- سایدبار فیلتر -->
   <aside class="lg:col-span-1 bg-white p-4 rounded shadow">
     <h3 class="text-xl mb-4">فیلترها</h3>
@@ -18,7 +22,7 @@
         <h4 class="font-semibold mb-2">برند</h4>
         {% for brand in brands %}
           <a href="?category={{ brand.slug }}"
-             class="block mb-1 hover:underline text-sm text-gray-700">
+             class="block mb-1 hover:underline text-sm text-gray-700 {% if request.GET.category == brand.slug %}font-bold{% endif %}">
             {{ brand.name }}
           </a>
         {% endfor %}
@@ -34,7 +38,11 @@
     {% for p in products %}
       <div class="bg-white p-4 rounded shadow flex flex-col">
         <a href="{{ p.get_absolute_url }}">
-          <img src="{{ p.image.url }}" alt="{{ p.title }}" class="w-full h-48 object-cover rounded">
+          {% if p.image %}
+            <img src="{{ p.image.url }}" alt="{{ p.title }}" class="w-full h-48 object-cover rounded">
+          {% else %}
+            <img src="{% static 'images/default-product.jpg' %}" alt="{{ p.title }}" class="w-full h-48 object-cover rounded">
+          {% endif %}
         </a>
         <div class="mt-2 flex-1 flex flex-col">
           <a href="{{ p.get_absolute_url }}" class="font-semibold text-lg">{{ p.title }}</a>
