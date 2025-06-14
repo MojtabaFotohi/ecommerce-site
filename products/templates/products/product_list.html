@@ -1,60 +1,649 @@
 {# products/templates/products/product_list.html #}
 {% extends 'base.html' %}
 {% load static %}
-
 {% block title %}فروشگاه{% endblock %}
-
 {% block content %}
-<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+<div class="min-h-screen bg-gradient-to-br from-[#D2D0A0] via-[#9EBC8A] to-[#73946B] px-4 py-8 rounded">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header Section -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold text-[#537D5D] mb-2">فروشگاه ما</h1>
+      <p class="text-[#537D5D]/80 text-sm md:text-base">بهترین محصولات را پیدا کنید</p>
+      
+      <!-- Mobile Filter Button -->
+      <div class="lg:hidden mt-4">
+        <button id="mobile-filter-btn" class="inline-flex items-center gap-2 bg-gradient-to-r from-[#537D5D] to-[#73946B] hover:from-[#73946B] hover:to-[#537D5D] text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+          </svg>
+          فیلترها
+        </button>
+      </div>
+    </div>
 
-  <!-- سایدبار فیلتر -->
-  <aside class="lg:col-span-1 bg-white p-4 rounded shadow">
-    <h3 class="text-xl mb-4">فیلترها</h3>
-    <form method="get" class="space-y-4">
-      <div>
-        {{ form.q }}
-      </div>
-      <div>
-        <label for="sort" class="block text-sm mb-1">مرتب‌سازی:</label>
-        {{ form.sort }}
-      </div>
-      <div>
-        <h4 class="font-semibold mb-2">برند</h4>
-        {% for brand in brands %}
-          <a href="?category={{ brand.slug }}"
-             class="block mb-1 hover:underline text-sm text-gray-700 {% if request.GET.category == brand.slug %}font-bold{% endif %}">
-            {{ brand.name }}
-          </a>
-        {% endfor %}
-      </div>
-      <button type="submit" class="mt-4 w-full py-2 bg-blue-600 text-white rounded">
-        اعمال فیلتر
-      </button>
-    </form>
-  </aside>
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <!-- Desktop Sidebar Filter -->
+      <aside class="hidden lg:block lg:col-span-1">
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl border border-[#9EBC8A]/20 sticky top-4">
+          <!-- Filter Header -->
+          <div class="bg-gradient-to-r from-[#537D5D] to-[#73946B] rounded-t-2xl p-6">
+            <h3 class="text-xl font-bold text-white flex items-center gap-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+              </svg>
+              فیلترهای پیشرفته
+            </h3>
+          </div>
 
-  <!-- لیست محصولات -->
-  <section class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-    {% for p in products %}
-      <div class="bg-white p-4 rounded shadow flex flex-col">
-        <a href="{{ p.get_absolute_url }}">
-          {% if p.image %}
-            <img src="{{ p.image.url }}" alt="{{ p.title }}" class="w-full h-48 object-cover rounded">
-          {% else %}
-            <img src="{% static 'images/default-product.jpg' %}" alt="{{ p.title }}" class="w-full h-48 object-cover rounded">
-          {% endif %}
-        </a>
-        <div class="mt-2 flex-1 flex flex-col">
-          <a href="{{ p.get_absolute_url }}" class="font-semibold text-lg">{{ p.title }}</a>
-          <p class="text-gray-600 text-sm mt-1">{{ p.short_description }}</p>
-          <p class="mt-auto font-bold text-xl text-green-600 mt-2">{{ p.price }} تومان</p>
-          <a href="{{ p.get_absolute_url }}"
-             class="mt-2 inline-block text-blue-600 hover:underline text-sm">جزئیات</a>
+          <form method="get" class="p-6 space-y-6" id="filter-form">
+            <!-- Search Box -->
+            <div class="relative">
+              <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 text-[#73946B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+              </div>
+              <div class="form-field-wrapper">
+                {{ form.q }}
+              </div>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div>
+              <label for="sort" class="block text-sm font-semibold text-[#537D5D] mb-2 flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                </svg>
+                مرتب‌سازی:
+              </label>
+              <div class="form-field-wrapper">
+                {{ form.sort }}
+              </div>
+            </div>
+
+            <!-- Brand Categories -->
+            <div>
+              <h4 class="font-bold text-[#537D5D] mb-4 flex items-center gap-2 text-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                دسته‌بندی برندها
+              </h4>
+              
+              <div class="space-y-3 max-h-80 overflow-y-auto custom-scrollbar">
+                {% for brand in brands %}
+                  {% if not brand.parent %}
+                    <div class="group">
+                      <!-- Main Brand Category -->
+                      <div class="relative">
+                        <a href="?category={{ brand.slug }}"
+                           class="flex items-center justify-between p-3 rounded-xl transition-all duration-300 group-hover:shadow-lg {% if request.GET.category == brand.slug %}bg-gradient-to-r from-[#73946B] to-[#9EBC8A] text-white shadow-lg transform scale-105{% else %}bg-gradient-to-r from-[#D2D0A0]/20 to-[#9EBC8A]/20 text-[#537D5D] hover:from-[#9EBC8A]/30 hover:to-[#73946B]/30 hover:text-[#537D5D]{% endif %}">
+                          <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full {% if request.GET.category == brand.slug %}bg-white{% else %}bg-[#73946B]{% endif %}"></div>
+                            <span class="font-medium">{{ brand.name }}</span>
+                          </div>
+                          {% if brand.children.all %}
+                            <svg class="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                          {% endif %}
+                        </a>
+                        
+                        <!-- Subcategories -->
+                        {% if brand.children.all %}
+                          <div class="mt-2 mr-6 space-y-1 opacity-75">
+                            {% for subcategory in brand.children.all %}
+                              <a href="?category={{ subcategory.slug }}" 
+                                 class="block p-2 text-xs rounded-lg {% if request.GET.category == subcategory.slug %}bg-gradient-to-r from-[#73946B] to-[#9EBC8A] text-white{% else %}bg-[#D2D0A0]/30 text-[#537D5D] hover:bg-[#9EBC8A]/40 hover:text-[#537D5D]{% endif %} transition-colors duration-200">
+                                • {{ subcategory.name }}
+                              </a>
+                            {% endfor %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- Apply Filter Button -->
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-[#537D5D] to-[#73946B] hover:from-[#73946B] hover:to-[#537D5D] text-white rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              اعمال فیلتر
+            </button>
+          </form>
         </div>
-      </div>
-    {% empty %}
-      <p class="text-center col-span-full">محصولی یافت نشد.</p>
-    {% endfor %}
-  </section>
+      </aside>
+
+      <!-- Products Grid -->
+      <section class="lg:col-span-3">
+        {% if products %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            {% for p in products %}
+              <div class="group bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-[#9EBC8A]/20 hover:border-[#73946B]/40 transform hover:scale-105 overflow-hidden">
+                <!-- Product Image -->
+                <div class="relative overflow-hidden rounded-t-2xl">
+                  <a href="{{ p.get_absolute_url }}" class="block relative">
+                    {% if p.image %}
+                      <img src="{{ p.image.url }}" alt="{{ p.title }}" 
+                           class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+                    {% else %}
+                      <img src="{% static 'images/default-product.jpg' %}" alt="{{ p.title }}" 
+                           class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+                    {% endif %}
+                    
+                    <!-- Overlay gradient -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    
+                    <!-- Quick view button -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div class="bg-white/90 backdrop-blur-sm rounded-full p-3 shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-[#537D5D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </a>
+                  
+                  <!-- Sale badge -->
+                  <div class="absolute top-4 right-4">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                      جدید
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="p-6 flex flex-col flex-1">
+                  <a href="{{ p.get_absolute_url }}" class="group">
+                    <h3 class="font-bold text-lg text-[#537D5D] mb-2 group-hover:text-[#73946B] transition-colors duration-300 line-clamp-2">
+                      {{ p.title }}
+                    </h3>
+                  </a>
+                  
+                  <p class="text-[#537D5D]/70 text-sm mb-4 line-clamp-3 flex-1">
+                    {{ p.short_description }}
+                  </p>
+                  
+                  <!-- Price and Actions -->
+                  <div class="mt-auto space-y-4">
+                    <div class="flex items-center justify-between">
+                      <div class="text-right">
+                        <p class="text-2xl font-bold text-[#73946B]">{{ p.price }} تومان</p>
+                        <p class="text-xs text-[#537D5D]/60 line-through">۱۵۰,۰۰۰ تومان</p>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <span class="text-xs text-[#537D5D]/70">۴.۵</span>
+                      </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                      <a href="{{ p.get_absolute_url }}"
+                         class="flex-1 bg-gradient-to-r from-[#9EBC8A] to-[#73946B] hover:from-[#73946B] hover:to-[#537D5D] text-white py-3 px-4 rounded-xl text-sm font-medium transition-all duration-300 text-center shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        جزئیات
+                      </a>
+                      <button class="bg-[#D2D0A0] hover:bg-[#9EBC8A] text-[#537D5D] hover:text-white p-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <!-- Empty State -->
+          <div class="text-center py-16">
+            <div class="max-w-md mx-auto">
+              <div class="w-24 h-24 bg-[#D2D0A0] rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12 text-[#537D5D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4-8-4m16 0v10l-8 4-8-4V7"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-[#537D5D] mb-2">محصولی یافت نشد</h3>
+              <p class="text-[#537D5D]/70 mb-6">متأسفانه محصولی با این مشخصات پیدا نکردیم</p>
+              <button onclick="resetFilters()" 
+                     class="inline-flex items-center gap-2 bg-[#537D5D] hover:bg-[#537D5D]/90 text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                بازنشانی فیلترها
+              </button>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
 </div>
+
+<!-- Mobile Filter Sidebar -->
+<div id="mobile-filter-sidebar" class="lg:hidden fixed inset-0 z-50 hidden">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="mobile-filter-backdrop"></div>
+  
+  <!-- Sidebar -->
+  <div class="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl transform translate-x-full transition-transform duration-300" id="mobile-filter-content">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-[#537D5D] to-[#73946B] p-6 flex items-center justify-between">
+      <h3 class="text-xl font-bold text-white flex items-center gap-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+        </svg>
+        فیلترهای پیشرفته
+      </h3>
+      <button id="mobile-filter-close" class="text-white hover:bg-white/20 p-2 rounded-lg transition-colors duration-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Filter Content -->
+    <div class="p-6 h-full overflow-y-auto">
+      <form method="get" class="space-y-6" id="mobile-filter-form">
+        <!-- Search Box -->
+        <div class="relative">
+          <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+            <svg class="w-5 h-5 text-[#73946B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <div class="form-field-wrapper">
+            <input type="text" name="q" placeholder="جستجو در محصولات..." class="mobile-input">
+          </div>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div>
+          <label for="mobile-sort" class="block text-sm font-semibold text-[#537D5D] mb-2 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+            </svg>
+            مرتب‌سازی:
+          </label>
+          <div class="form-field-wrapper">
+            <select name="sort" id="mobile-sort" class="mobile-input">
+              <option value="">انتخاب کنید</option>
+              <option value="price_asc">قیمت: کم به زیاد</option>
+              <option value="price_desc">قیمت: زیاد به کم</option>
+              <option value="name_asc">نام: الف تا ی</option>
+              <option value="name_desc">نام: ی تا الف</option>
+              <option value="newest">جدیدترین</option>
+              <option value="oldest">قدیمی‌ترین</option>
+            </select>
+          </div>
+        </div>
+
+<!-- Brand Categories -->
+<div>
+  <h4 class="font-bold text-[#537D5D] mb-4 flex items-center gap-2 text-lg">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+    </svg>
+    دسته‌بندی برندها
+  </h4>
+  
+  <div class="space-y-3 max-h-96 overflow-y-auto custom-scrollbar">
+    {% for brand in brands %}
+      {% if not brand.parent %}
+        <div class="group">
+          <!-- Main Brand Category -->
+          <div class="relative">
+            <a href="?category={{ brand.slug }}"
+               class="flex items-center justify-between p-3 rounded-xl transition-all duration-300 group-hover:shadow-lg {% if request.GET.category == brand.slug %}bg-gradient-to-r from-[#73946B] to-[#9EBC8A] text-white shadow-lg transform scale-105{% else %}bg-gradient-to-r from-[#D2D0A0]/20 to-[#9EBC8A]/20 text-[#537D5D] hover:from-[#9EBC8A]/30 hover:to-[#73946B]/30 hover:text-[#537D5D]{% endif %}">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full {% if request.GET.category == brand.slug %}bg-white{% else %}bg-[#73946B]{% endif %}"></div>
+                <span class="font-medium">{{ brand.name }}</span>
+              </div>
+              {% if brand.children.all %}
+                <svg class="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+              {% endif %}
+            </a>
+            
+            <!-- Subcategories -->
+            {% if brand.children.all %}
+              <div class="mt-2 mr-6 space-y-1 opacity-75">
+                {% for subcategory in brand.children.all %}
+                  <a href="?category={{ subcategory.slug }}" 
+                     class="block p-2 text-xs rounded-lg {% if request.GET.category == subcategory.slug %}bg-gradient-to-r from-[#73946B] to-[#9EBC8A] text-white{% else %}bg-[#D2D0A0]/30 text-[#537D5D] hover:bg-[#9EBC8A]/40 hover:text-[#537D5D]{% endif %} transition-colors duration-200">
+                    • {{ subcategory.name }}
+                  </a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+        <!-- Apply Filter Button -->
+        <div class="sticky bottom-0 pt-4 bg-white">
+          <button type="submit" class="w-full py-3 bg-gradient-to-r from-[#537D5D] to-[#73946B] hover:from-[#73946B] hover:to-[#537D5D] text-white rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            اعمال فیلتر
+          </button>
+          
+          <!-- Reset Button -->
+          <button type="button" onclick="resetMobileFilters()" class="w-full mt-3 py-3 bg-gray-100 hover:bg-gray-200 text-[#537D5D] rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            بازنشانی فیلترها
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+  /* Form field styling */
+  .form-field-wrapper input,
+  .form-field-wrapper select,
+  .mobile-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    padding-right: 2.5rem;
+    border: 1px solid rgba(158, 188, 138, 0.3);
+    border-radius: 0.75rem;
+    background-color: rgba(210, 208, 160, 0.1);
+    color: #537D5D;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+  }
+  
+  .form-field-wrapper input:focus,
+  .form-field-wrapper select:focus,
+  .mobile-input:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: #73946B;
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #73946B;
+  }
+  
+  .form-field-wrapper input::placeholder,
+  .mobile-input::placeholder {
+    color: rgba(83, 125, 93, 0.6);
+  }
+  
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #9EBC8A;
+    border-radius: 10px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #73946B;
+  }
+  
+  /* Line clamp utility */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* Enhanced animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Mobile sidebar animations */
+  .mobile-filter-show {
+    display: block !important;
+  }
+  
+  .mobile-filter-slide-in {
+    transform: translateX(0) !important;
+  }
+  
+  /* Prevent body scroll when sidebar is open */
+  .sidebar-open {
+    overflow: hidden;
+  }
+  
+  /* Mobile optimizations */
+  @media (max-width: 640px) {
+    .grid-cols-1 {
+      grid-template-columns: 1fr;
+    }
+    
+    .lg\:col-span-4 {
+      grid-column: span 1;
+    }
+    
+    .lg\:col-span-3 {
+      grid-column: span 1;
+    }
+    
+    .lg\:col-span-1 {
+      grid-column: span 1;
+    }
+  }
+  
+  /* Tablet optimizations */
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .xl\:grid-cols-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<!-- JavaScript for mobile filter sidebar and form handling -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Elements
+    const mobileFilterBtn = document.getElementById('mobile-filter-btn');
+    const mobileFilterSidebar = document.getElementById('mobile-filter-sidebar');
+    const mobileFilterContent = document.getElementById('mobile-filter-content');
+    const mobileFilterClose = document.getElementById('mobile-filter-close');
+    const mobileFilterBackdrop = document.getElementById('mobile-filter-backdrop');
+    const mobileFilterForm = document.getElementById('mobile-filter-form');
+    const desktopForm = document.getElementById('filter-form');
+    const body = document.body;
+
+    // Open mobile filter sidebar
+    function openMobileFilter() {
+        mobileFilterSidebar.classList.add('mobile-filter-show');
+        body.classList.add('sidebar-open');
+        
+        // Trigger animation after display is set
+        setTimeout(() => {
+            mobileFilterContent.classList.add('mobile-filter-slide-in');
+        }, 10);
+        
+        // Sync form values from desktop to mobile
+        syncFormValues('desktop-to-mobile');
+    }
+
+    // Close mobile filter sidebar
+    function closeMobileFilter() {
+        mobileFilterContent.classList.remove('mobile-filter-slide-in');
+        body.classList.remove('sidebar-open');
+        
+        // Hide sidebar after animation completes
+        setTimeout(() => {
+            mobileFilterSidebar.classList.remove('mobile-filter-show');
+        }, 300);
+    }
+
+    // Sync form values between desktop and mobile forms
+    function syncFormValues(direction) {
+        const sourceForm = direction === 'desktop-to-mobile' ? desktopForm : mobileFilterForm;
+        const targetForm = direction === 'desktop-to-mobile' ? mobileFilterForm : desktopForm;
+        
+        if (!sourceForm || !targetForm) return;
+        
+        // Sync search input
+        const sourceSearch = sourceForm.querySelector('input[name="q"]');
+        const targetSearch = targetForm.querySelector('input[name="q"]');
+        if (sourceSearch && targetSearch) {
+            targetSearch.value = sourceSearch.value;
+        }
+        
+        // Sync sort select
+        const sourceSort = sourceForm.querySelector('select[name="sort"]');
+        const targetSort = targetForm.querySelector('select[name="sort"]');
+        if (sourceSort && targetSort) {
+            targetSort.value = sourceSort.value;
+        }
+    }
+
+    // Event listeners
+    if (mobileFilterBtn) {
+        mobileFilterBtn.addEventListener('click', openMobileFilter);
+    }
+
+    if (mobileFilterClose) {
+        mobileFilterClose.addEventListener('click', closeMobileFilter);
+    }
+
+    if (mobileFilterBackdrop) {
+        mobileFilterBackdrop.addEventListener('click', closeMobileFilter);
+    }
+
+    // Handle mobile form submission
+    if (mobileFilterForm) {
+        mobileFilterForm.addEventListener('submit', function(e) {
+            // Sync mobile form values to desktop form before submission
+            syncFormValues('mobile-to-desktop');
+            
+            // Close sidebar
+            closeMobileFilter();
+            
+            // Clear search field after submission
+            setTimeout(function() {
+                const searchInput = mobileFilterForm.querySelector('input[name="q"]');
+                if (searchInput) {
+                    searchInput.value = '';
+                }
+            }, 100);
+        });
+    }
+
+    // Handle desktop form submission
+    if (desktopForm) {
+        desktopForm.addEventListener('submit', function() {
+            setTimeout(function() {
+                const searchInput = desktopForm.querySelector('input[name="q"]');
+                if (searchInput) {
+                    searchInput.value = '';
+                }
+            }, 100);
+        });
+    }
+
+    // Handle escape key to close sidebar
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileFilterSidebar.classList.contains('mobile-filter-show')) {
+            closeMobileFilter();
+        }
+    });
+
+    // Clear search field on page load if there was a search
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('q')) {
+        const desktopSearchInput = desktopForm?.querySelector('input[name="q"]');
+        const mobileSearchInput = mobileFilterForm?.querySelector('input[name="q"]');
+        
+        setTimeout(function() {
+            if (desktopSearchInput) desktopSearchInput.value = '';
+            if (mobileSearchInput) mobileSearchInput.value = '';
+        }, 3000);
+    }
+});
+
+// Reset filters function
+function resetFilters() {
+    const baseUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    const desktopForm = document.getElementById('filter-form');
+    
+    if (desktopForm) {
+        const searchInput = desktopForm.querySelector('input[name="q"]');
+        const sortSelect = desktopForm.querySelector('select[name="sort"]');
+        
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.selectedIndex = 0;
+    }
+    
+    window.location.href = baseUrl;
+}
+
+// Reset mobile filters function
+function resetMobileFilters() {
+    const baseUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    const mobileForm = document.getElementById('mobile-filter-form');
+    
+    if (mobileForm) {
+        const searchInput = mobileForm.querySelector('input[name="q"]');
+        const sortSelect = mobileForm.querySelector('select[name="sort"]');
+        
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.selectedIndex = 0;
+    }
+    
+    // Close sidebar
+    const mobileFilterSidebar = document.getElementById('mobile-filter-sidebar');
+    const mobileFilterContent = document.getElementById('mobile-filter-content');
+    const body = document.body;
+    
+    if (mobileFilterContent) {
+        mobileFilterContent.classList.remove('mobile-filter-slide-in');
+    }
+    body.classList.remove('sidebar-open');
+    
+    setTimeout(() => {
+        if (mobileFilterSidebar) {
+            mobileFilterSidebar.classList.remove('mobile-filter-show');
+        }
+    }, 300);
+    
+    // Redirect to clean URL
+    window.location.href = baseUrl;
+}
+</script>
 {% endblock %}

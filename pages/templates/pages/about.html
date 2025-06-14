@@ -2,11 +2,263 @@
 {% block title %}درباره ما{% endblock %}
 
 {% block content %}
-<section class="bg-white rounded-xl shadow p-6 max-w-3xl mx-auto">
-  <h1 class="text-2xl font-bold mb-4 text-center">درباره ما</h1>
-  <p class="text-gray-700 leading-relaxed">
-    فروشگاه صنایع دستی چوپی با هدف حمایت از هنرمندان ایرانی و معرفی فرهنگ غنی ایران، فعالیت خود را آغاز کرده است.
-    ما تلاش می‌کنیم با ارائه‌ی محصولاتی اصیل، زیبا و باکیفیت، پلی بین سنت و زندگی مدرن ایجاد کنیم.
-  </p>
+<!-- هدر (Hero) -->
+<div class="bg-gradient-to-r from-[#537D5D] to-[#73946B] py-20 text-center relative overflow-hidden" dir="rtl">
+  <div class="absolute inset-0 opacity-10" style="background: url('/static/images/wood-pattern.png') repeat;"></div>
+  <h1 class="text-6xl md:text-7xl font-extrabold text-white mb-4 drop-shadow-lg">فروشگاه صنایع دستی چوبینه</h1>
+  <p class="text-2xl text-[#D2D0A0] mb-8 font-light">جایی که هنر سنتی با زندگی مدرن پیوند می‌خورد</p>
+  <div class="flex justify-center">
+    <svg class="w-16 h-16 text-[#9EBC8A]" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"/>
+    </svg>
+  </div>
+</div>
+
+<!-- معرفی -->
+<section class="py-16 px-4 bg-[#E8ECE6]" dir="rtl">
+  <div class="max-w-4xl mx-auto text-center bg-[#D2D0A0] p-10 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+    <h2 class="text-4xl font-bold mb-6 text-[#537D5D] border-b-2 border-[#9EBC8A] pb-2 inline-block">درباره ما</h2>
+    <p class="text-lg text-gray-800 leading-relaxed text-right">
+      ما در فروشگاه چوبینه با عشق به هنر ایرانی، محصولاتی اصیل و دست‌ساز ارائه می‌دهیم که نه تنها زیبایی خانه‌های شما را دوچندان می‌کنند، بلکه داستان فرهنگ و تاریخ غنی این سرزمین را روایت می‌کنند.
+    </p>
+  </div>
+</section>
+
+<!-- story timeline-->
+<section class="py-16 px-4 bg-[#E8ECE6]" dir="rtl">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-4xl font-bold mb-12 text-center text-[#537D5D]">داستان ما</h2>
+    <div class="relative">
+      <div class="absolute inset-0 flex justify-center">
+        <div class="w-1 bg-[#9EBC8A] rounded-full"></div>
+      </div>
+      <div class="relative z-10 space-y-12">
+        <div class="flex md:justify-start justify-center flex-col md:flex-row items-center">
+          <div class="w-full md:w-1/2 md:pr-10">
+            <div class="bg-white p-6 rounded-xl shadow-md text-right hover:bg-[#F5F7F4] transition-colors">
+              <h3 class="text-2xl font-bold text-[#537D5D]">1390</h3>
+              <p class="text-lg font-semibold text-[#73946B]">آغاز یک رویا</p>
+              <p class="text-gray-700">چوبینه با هدف احیای هنر چوبی محلی متولد شد.</p>
+            </div>
+          </div>
+          <div class="w-10 flex justify-center mb-4 md:mb-0">
+            <div class="w-6 h-6 bg-[#537D5D] rounded-full ring-4 ring-[#D2D0A0]"></div>
+          </div>
+        </div>
+        <div class="flex md:justify-end justify-center flex-col md:flex-row items-center">
+          <div class="w-10 flex justify-center mb-4 md:mb-0">
+            <div class="w-6 h-6 bg-[#537D5D] rounded-full ring-4 ring-[#D2D0A0]"></div>
+          </div>
+          <div class="w-full md:w-1/2 md:pl-10">
+            <div class="bg-white p-6 rounded-xl shadow-md text-right hover:bg-[#F5F7F4] transition-colors">
+              <h3 class="text-2xl font-bold text-[#537D5D]">1394</h3>
+              <p class="text-lg font-semibold text-[#73946B]">گام‌های بزرگ‌تر</p>
+              <p class="text-gray-700">همکاری با بیش از 50 هنرمند از سراسر ایران.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex md:justify-start justify-center flex-col md:flex-row items-center">
+          <div class="w-full md:w-1/2 md:pr-10">
+            <div class="bg-white p-6 rounded-xl shadow-md text-right hover:bg-[#F5F7F4] transition-colors">
+              <h3 class="text-2xl font-bold text-[#537D5D]">1398</h3>
+              <p class="text-lg font-semibold text-[#73946B]">ورود به دنیای دیجیتال</p>
+              <p class="text-gray-700">راه‌اندازی وبسایت برای دسترسی جهانی.</p>
+            </div>
+          </div>
+          <div class="w-10 flex justify-center mb-4 md:mb-0">
+            <div class="w-6 h-6 bg-[#537D5D] rounded-full ring-4 ring-[#D2D0A0]"></div>
+          </div>
+        </div>
+        <div class="flex md:justify-end justify-center flex-col md:flex-row items-center">
+          <div class="w-10 flex justify-center mb-4 md:mb-0">
+            <div class="w-6 h-6 bg-[#537D5D] rounded-full ring-4 ring-[#D2D0A0]"></div>
+          </div>
+          <div class="w-full md:w-1/2 md:pl-10">
+            <div class="bg-white p-6 rounded-xl shadow-md text-right hover:bg-[#F5F7F4] transition-colors">
+              <h3 class="text-2xl font-bold text-[#537D5D]">1402</h3>
+              <p class="text-lg font-semibold text-[#73946B]">افتخار ملی</p>
+              <p class="text-gray-700">دریافت نشان برتر صنایع دستی ایران.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Main Story Section -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border-t-4 border-accent">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">
+                            🌳 داستان ما
+                        </h2>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                            فروشگاه صنایع دستی چوبی چوبینه با هدف حمایت از هنرمندان ایرانی و معرفی فرهنگ غنی ایران، فعالیت خود را آغاز کرده است. ما تلاش می‌کنیم با ارائه‌ی محصولاتی اصیل، زیبا و باکیفیت، پلی بین سنت و زندگی مدرن ایجاد کنیم.
+                        </p>
+                        <p class="text-gray-700 text-lg leading-relaxed">
+                            هر قطعه چوب در دستان هنرمندان ما به شاهکاری تبدیل می‌شود که روح و هویت ایرانی را در خود جای داده است.
+                        </p>
+                    </div>
+                    <div class="bg-gradient-to-br from-accent to-secondary rounded-2xl p-8 text-center">
+                        <div class="text-6xl mb-4">🎨</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">ماموریت ما</h3>
+                        <p class="text-white/90 text-lg">
+                            احیای هنرهای سنتی چوبکاری و عرضه محصولات باکیفیت و اصیل
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Values Section -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">
+                🌟 ارزش‌های ما
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-t-4 border-primary hover:transform hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-6 text-center">🎯</div>
+                    <h3 class="text-2xl font-bold text-primary mb-4 text-center">کیفیت</h3>
+                    <p class="text-gray-700 text-center">
+                        هر محصول با دقت و وسواس خاصی ساخته می‌شود تا بالاترین استانداردهای کیفی را داشته باشد.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-t-4 border-secondary hover:transform hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-6 text-center">🤝</div>
+                    <h3 class="text-2xl font-bold text-secondary mb-4 text-center">اعتماد</h3>
+                    <p class="text-gray-700 text-center">
+                        رضایت مشتریان و ایجاد روابط بلندمدت بر اساس اعتماد متقابل اولویت اصلی ماست.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-xl border-t-4 border-accent hover:transform hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-6 text-center">🌱</div>
+                    <h3 class="text-2xl font-bold text-accent mb-4 text-center">پایداری</h3>
+                    <p class="text-gray-700 text-center">
+                        استفاده از مواد طبیعی و روش‌های دوستدار محیط‌زیست در تولید محصولات.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 px-4 bg-gradient-to-b from-light/30 to-white">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">
+                👥 تیم ما
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-6 shadow-xl text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-24 h-24 bg-gradient-to-br from-primary to-secondary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        <img src="/static/images/teams/t2.jpg" alt="" srcset="" class="rounded-full">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">علی احمدی</h3>
+                    <p class="text-secondary font-semibold mb-3">مدیر عامل و استاد چوبکار</p>
+                    <p class="text-gray-700 text-sm">
+                        با بیش از 15 سال تجربه در هنر چوبکاری، رهبری تیم و نوآوری در طراحی‌های سنتی
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-xl text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-24 h-24 bg-gradient-to-br from-secondary to-accent rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                      <img src="/static/images/teams/t1.jpg" alt="" srcset="" class="rounded-full">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">فاطمه کریمی</h3>
+                    <p class="text-secondary font-semibold mb-3">طراح و هنرمند اصلی</p>
+                    <p class="text-gray-700 text-sm">
+                        متخصص در طراحی نقوش سنتی و ترکیب هنر کلاسیک با سبک‌های مدرن
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-xl text-center hover:shadow-2xl transition-all duration-300">
+                    <div class="w-24 h-24 bg-gradient-to-br from-accent to-light rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        <img src="/static/images/teams/t3.jpg" alt="" srcset="" class="rounded-full">
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">حسن رضایی</h3>
+                    <p class="text-secondary font-semibold mb-3">مسئول کیفیت و تولید</p>
+                    <p class="text-gray-700 text-sm">
+                        نظارت بر کیفیت تولید و اطمینان از رعایت استانداردهای بالا در هر محصول
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">
+                💬 نظرات مشتریان
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-r-4 border-primary">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold">
+                            م
+                        </div>
+                        <div class="mr-3">
+                            <h4 class="font-bold text-primary">مریم جعفری</h4>
+                            <div class="text-yellow-500 text-sm">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm">
+                        "کیفیت فوق‌العاده و طراحی زیبا. میز چوبی که خریداری کردم، نقطه کانونی سالن ما شده است."
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-r-4 border-secondary">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold">
+                            ا
+                        </div>
+                        <div class="mr-3">
+                            <h4 class="font-bold text-secondary">احمد صادقی</h4>
+                            <div class="text-yellow-500 text-sm">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm">
+                        "سرویس عالی و پشتیبانی فوق‌العاده. قطعاً برای خریدهای بعدی به چوبینه مراجعه خواهم کرد."
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-r-4 border-accent">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold">
+                            ز
+                        </div>
+                        <div class="mr-3">
+                            <h4 class="font-bold text-accent">زهرا موسوی</h4>
+                            <div class="text-yellow-500 text-sm">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm">
+                        "هنر اصیل ایرانی در بهترین شکل ممکن. تشکر از تیم چوبینه برای این شاهکارها."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+<!-- دعوت به اقدام -->
+<section class="py-16 px-4 bg-[#E8ECE6] text-center" dir="rtl">
+  <h2 class="text-4xl font-bold mb-6 text-[#537D5D]">با چوبینه همراه شوید</h2>
+  <p class="text-lg text-gray-700 mb-8">بیایید با هم زیبایی‌های صنایع دستی ایران را کشف کنیم.</p>
+  <a href="/products/" class="inline-block bg-[#537D5D] text-white px-8 py-4 rounded-full shadow-lg hover:bg-[#9EBC8A] hover:scale-105 transition-all duration-300 text-lg font-semibold">مشاهده محصولات</a>
 </section>
 {% endblock %}

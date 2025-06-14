@@ -54,6 +54,9 @@
   </div>
 </div>
 
+
+
+
 <!-- دسته‌بندی محصولات -->
 <section class="mb-16">
   <div class="text-center mb-8">
@@ -64,24 +67,46 @@
   <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
     {% for cat in categories %}
       {% if not cat.parent %}
-        <div class="category-card group relative bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 cursor-pointer border-2 border-transparent hover:border-[#9EBC8A]" onclick="location.href='{% url 'products:product_list' %}'">>
-          <div class="text-center">
-            <div class="text-5xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
-              {% if 'چوب' in cat.name %}🪵
-              {% elif 'سفال' in cat.name %}🏺
-              {% elif 'بافت' in cat.name %}🧶
-              {% else %}📦{% endif %}
+        <div x-data="{ open: false }" class="category-card bg-white p-6 rounded-2xl shadow-lg transition-all duration-500 transform hover:-translate-y-2 cursor-pointer border-2 border-transparent hover:border-[#9EBC8A]">
+          <div class="flex justify-between items-center bg-[#A5C490] rounded">
+            <div class="flex items-center space-x-3">
+              <span class="text-3xl transform transition-transform duration-300 group-hover:scale-110">
+                {% if 'چوب' in cat.name %}
+                  <!-- Wood icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#8B5E3C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                {% elif 'سفال' in cat.name %}
+                  <!-- Pottery icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#B7791F]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                {% elif 'بافت' in cat.name %}
+                  <!-- Yarn icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#D53F8C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18" />
+                  </svg>
+                {% else %}
+                  <!-- Default box icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#8B5E3C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                {% endif %}
+              </span>
+              <a href="{% url 'products:product_list' %}?category={{ cat.slug }}" class="font-bold text-[#537D5D] hover:text-[#73946B] transition-colors duration-300">{{ cat.name }}</a>
             </div>
-            <div class="font-bold text-[#537D5D] group-hover:text-[#73946B] transition-colors duration-300">{{ cat.name }}</div>
+            {% if cat.children.all %}
+              <button @click="open = !open" class="focus:outline-none">
+
+              </button>
+            {% endif %}
           </div>
           
           <!-- زیرمنوی دسته‌بندی -->
           {% if cat.children.all %}
-            <div class="submenu absolute top-full left-0 w-full bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10 mt-2">
+            <div x-show="open" x-collapse class="mt-4 space-y-2">
               {% for subcat in cat.children.all %}
-                <a href="{% url 'products:product_list' %}" class="block px-4 py-2 text-sm text-[#537D5D] hover:bg-[#D2D0A0] hover:text-[#73946B] transition-colors duration-200 first:rounded-t-lg last:rounded-b-lg">
-                  {{ subcat.name }}
-                </a>
+                <a href="{% url 'products:product_list' %}?category={{ subcat.slug }}" class="block px-4 py-2 text-sm text-[#537D5D] bg-[#F7F9F6] rounded-lg hover:bg-[#D2D0A0] hover:text-[#73946B] transition-colors duration-200">{{ subcat.name }}</a>
               {% endfor %}
             </div>
           {% endif %}
@@ -90,6 +115,8 @@
     {% endfor %}
   </div>
 </section>
+
+
 
 <!-- پرفروش‌ترین محصولات -->
 <section class="mb-16">
@@ -152,7 +179,75 @@
   </div>
 </section>
 
+
+
+
+
+
+
+<section class="w-full mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h2 class="text-3xl font-bold text-[#537D5D] mb-2">محصولات پرفروش ما</h2>
+    <div class="w-24 h-1 bg-[#9EBC8A] mx-auto"></div>
+  </div>
+  <div class="space-y-6">
+
+    <!-- مبلمان کلاسیک -->
+    <div>
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm md:text-base lg:text-lg">مبلمان کلاسیک</span>
+        <span class="text-sm md:text-base lg:text-lg">80%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full overflow-hidden h-2 md:h-4 lg:h-6">
+        <div class="h-full bg-[#537D5D] rounded-full" style="width: 80%;"></div>
+      </div>
+    </div>
+
+    <!-- میز و صندلی مدرن -->
+    <div>
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm md:text-base lg:text-lg">میز و صندلی مدرن</span>
+        <span class="text-sm md:text-base lg:text-lg">65%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full overflow-hidden h-2 md:h-4 lg:h-6">
+        <div class="h-full bg-[#73946B] rounded-full" style="width: 65%;"></div>
+      </div>
+    </div>
+
+    <!-- دکور روستیک -->
+    <div>
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm md:text-base lg:text-lg">دکور روستیک</span>
+        <span class="text-sm md:text-base lg:text-lg">90%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full overflow-hidden h-2 md:h-4 lg:h-6">
+        <div class="h-full bg-[#8CA67A] rounded-full" style="width: 90%;"></div>
+      </div>
+    </div>
+
+    <!-- کابینت مینیمال -->
+    <div>
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm md:text-base lg:text-lg">کابینت مینیمال</span>
+        <span class="text-sm md:text-base lg:text-lg">50%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full overflow-hidden h-2 md:h-4 lg:h-6">
+        <div class="h-full bg-[#9EBC8A] rounded-full" style="width: 50%;"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
 <!-- بخش ویژگی‌ها -->
+  <div class="text-center mt-20 mb-8">
+    <h2 class="text-3xl font-bold text-[#537D5D] mb-2">چرا ما ؟</h2>
+    <div class="w-24 h-1 bg-[#9EBC8A] mx-auto"></div>
+  </div>
 <section class="mb-16 bg-gradient-to-r from-[#D2D0A0] to-[#9EBC8A] p-8 rounded-2xl">
   <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
     <div class="feature-item group">
@@ -187,7 +282,7 @@
         <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">💰</div>
         <h3 class="font-bold text-[#537D5D] mb-2">قیمت مناسب</h3>
         <p class="text-sm text-gray-600">بهترین قیمت بازار</p>
-        <div class="counter text-2xl font-bold text-[#73946B] mt-2" data-target="50">0</div>
+        <div class="counter text-2xl font-bold text-[#73946B] mt-2" data-target="100">0</div>
       </div>
     </div>
   </div>
@@ -215,7 +310,7 @@
 <!-- بخش مقالات وبلاگ -->
 <section class="mb-16">
   <div class="text-center mb-8">
-    <h2 class="text-3xl font-bold text-[#537D5D] mb-2">از وبلاگ ما</h2>
+    <h2 class="text-3xl font-bold text-[#537D5D] mb-2">وبلاگ ما</h2>
     <div class="w-24 h-1 bg-[#9EBC8A] mx-auto"></div>
   </div>
   

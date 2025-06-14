@@ -2,23 +2,24 @@
 {% block title %}{{ post.title }}{% endblock %}
 
 {% block content %}
-<article class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
-  <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-64 object-cover rounded mb-4">
-  <h1 class="text-2xl font-bold mb-4">{{ post.title }}</h1>
-  
-  <div class="text-sm text-gray-500 mb-6 flex justify-between">
-    <span>نویسنده: {{ post.author }}</span>
-    <span>{{ post.created_at|date:"Y/m/d" }}</span>
+<article class="max-w-4xl mx-auto bg-[#9EBC8A] p-6 rounded-xl shadow-md">
+  <div class="bg-white p-4 rounded-t-xl border-b-2 border-[#9EBC8A]">
+    <h1 class="text-3xl font-bold text-[#537D5D] text-center">{{ post.title }}</h1>
   </div>
-
-  <div class="prose prose-sm sm:prose-base prose-p:text-justify text-gray-800 leading-relaxed">
-    {{ post.body|linebreaks }}
-  </div>
-
-  {% if post.category %}
-    <div class="mt-6 text-sm text-gray-600">
-      دسته‌بندی: <span class="font-semibold">{{ post.category.title }}</span>
+  <div class="mt-4">
+    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-64 object-cover rounded mb-4">
+    <div class="text-sm font-bold text-[#1F4F0F] mb-6 flex justify-between">
+      <span>نویسنده: {{ post.author }}</span>
+      <span>{{ post.created_at|date:"Y/m/d" }}</span>
     </div>
-  {% endif %}
+    <div class="prose prose-sm sm:prose-base prose-p:text-justify text-[#537D5D] leading-relaxed bg-white p-4 rounded-b-xl">
+      {{ post.body|linebreaks }}
+    </div>
+    {% if post.category %}
+      <div class="mt-6 text-sm text-[#1F4F0F] text-center">
+        دسته‌بندی: <span class="font-semibold">{{ post.category.title }}</span>
+      </div>
+    {% endif %}
+  </div>
 </article>
 {% endblock %}

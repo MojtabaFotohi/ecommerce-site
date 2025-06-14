@@ -1,18 +1,158 @@
 {% extends 'base.html' %}
 {% block title %}آدرس‌های من{% endblock %}
 {% block content %}
-<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
-  <h2 class="text-2xl mb-4">آدرس‌ها</h2>
-  <a href="{% url 'accounts:address_add' %}" class="text-green-600 mb-4 inline-block">+ افزودن آدرس جدید</a>
-  <ul>
-    {% for addr in addresses %}
-    <li class="border-b py-2">
-      <p><strong>{{ addr.title }}</strong></p>
-      <p>{{ addr.street }}, {{ addr.city }}, {{ addr.country }} – {{ addr.postal_code }}</p>
-      <a href="{% url 'accounts:address_edit' addr.pk %}" class="text-blue-500 mx-1">ویرایش</a>
-      <a href="{% url 'accounts:address_delete' addr.pk %}" class="text-red-500 mx-1">حذف</a>
-    </li>
-    {% empty %}<li>هیچ آدرسی ندارید.</li>{% endfor %}
-  </ul>
+<div class="min-h-screen bg-gradient-to-br from-[#D2D0A0] via-[#9EBC8A] to-[#73946B] px-4 py-8">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header Section -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold text-[#537D5D] mb-2">آدرس‌های من</h1>
+      <p class="text-[#537D5D]/80 text-sm md:text-base">مدیریت آدرس‌های تحویل شما</p>
+    </div>
+
+    <!-- Add New Address Button -->
+    <div class="mb-8 text-center">
+      <a href="{% url 'accounts:address_add' %}" 
+         class="inline-flex items-center gap-2 bg-[#537D5D] hover:bg-[#537D5D]/90 text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        افزودن آدرس جدید
+      </a>
+    </div>
+
+    <!-- Addresses Grid -->
+    {% if addresses %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for addr in addresses %}
+          <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-[#9EBC8A]/20 hover:border-[#73946B]/40 transform hover:scale-105">
+            <!-- Address Header -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-[#73946B] to-[#9EBC8A] rounded-full flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-[#537D5D] truncate">{{ addr.title }}</h3>
+              </div>
+              <div class="w-2 h-2 bg-[#9EBC8A] rounded-full"></div>
+            </div>
+
+            <!-- Address Details -->
+            <div class="space-y-3 mb-6">
+              <div class="flex items-start gap-3">
+                <svg class="w-4 h-4 text-[#73946B] mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m9 0h5M9 7h6m-6 4h6m-6 4h6"></path>
+                </svg>
+                <p class="text-[#537D5D] text-sm leading-relaxed">{{ addr.street }}</p>
+              </div>
+              
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-[#73946B] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path>
+                </svg>
+                <p class="text-[#537D5D] text-sm">{{ addr.city }}, {{ addr.country }}</p>
+              </div>
+              
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-[#73946B] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>
+                <p class="text-[#537D5D] text-sm font-medium">{{ addr.postal_code }}</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-2">
+              <a href="{% url 'accounts:address_edit' addr.pk %}" 
+                 class="flex-1 bg-gradient-to-r from-[#9EBC8A] to-[#73946B] hover:from-[#73946B] hover:to-[#537D5D] text-white py-2 px-4 rounded-lg text-sm font-medium transition-all duration-300 text-center shadow-md hover:shadow-lg">
+                ویرایش
+              </a>
+              <a href="{% url 'accounts:address_delete' addr.pk %}" 
+                 class="flex-1 bg-gradient-to-r from-red-400 to-red-500 hover:from-red-500 hover:to-red-600 text-white py-2 px-4 rounded-lg text-sm font-medium transition-all duration-300 text-center shadow-md hover:shadow-lg">
+                حذف
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Empty State -->
+      <div class="text-center py-16">
+        <div class="max-w-md mx-auto">
+          <div class="w-24 h-24 bg-[#D2D0A0] rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-12 h-12 text-[#537D5D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-[#537D5D] mb-2">هیچ آدرسی ندارید</h3>
+          <p class="text-[#537D5D]/70 mb-6">برای شروع، اولین آدرس خود را اضافه کنید</p>
+          <a href="{% url 'accounts:address_add' %}" 
+             class="inline-flex items-center gap-2 bg-[#537D5D] hover:bg-[#537D5D]/90 text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            افزودن اولین آدرس
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
 </div>
+
+<!-- Custom Styles -->
+<style>
+  /* Custom animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  /* Custom scrollbar for better UX */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #9EBC8A;
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #73946B;
+  }
+  
+  /* Enhanced mobile experience */
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .max-w-4xl {
+      max-width: 100%;
+    }
+    
+    .px-4 {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+</style>
 {% endblock %}
