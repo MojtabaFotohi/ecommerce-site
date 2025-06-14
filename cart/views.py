@@ -20,7 +20,7 @@ def cart_add(request, product_id):
             return JsonResponse({'status': 'success', 'message': f'محصول "{product.title}" با موفقیت به سبد خرید اضافه شد.'})
         else:
             messages.success(request, f'محصول "{product.title}" با موفقیت به سبد خرید اضافه شد.')
-            return redirect('pages:home')
+            return redirect('http://127.0.0.1:8000/cart/')
     else:
         if request.headers.get('x-requested-with') == 'XMLHttpRequest':
             return JsonResponse({'status': 'error', 'message': 'خطایی در افزودن محصول به سبد خرید رخ داد.'}, status=400)
@@ -34,7 +34,7 @@ def cart_remove(request, product_id):
     product = get_object_or_404(Product, id=product_id)
     cart.remove(product)
     messages.success(request, f'محصول "{product.title}" از سبد خرید حذف شد.')
-    return redirect('pages:home')
+    return redirect('http://127.0.0.1:8000/cart/')
 
 @login_required
 def cart_detail(request):

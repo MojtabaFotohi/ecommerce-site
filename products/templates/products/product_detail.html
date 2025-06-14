@@ -282,7 +282,7 @@
     }
   });
 
-  // ارسال فرم با AJAX
+  // ارسال فرم با AJAX و مدیریت نوتیفیکیشن
   form?.addEventListener('submit', function(e) {
     e.preventDefault();
 
@@ -302,20 +302,38 @@
     })
     .then(response => {
       if (response.ok) {
-        notification.classList.remove('hidden');
-        setTimeout(() => notification.classList.add('hidden'), 5000);
+        // فلگ قرار دادن در localStorage برای نمایش نوتیفیکیشن بعد از ریلود
+        localStorage.setItem('showCartNotification', 'true');
+        // ریلود صفحه
+        window.location.reload();
       } else {
         alert('خطایی رخ داد. لطفاً دوباره تلاش کنید.');
+        button.innerHTML = originalText;
+        button.disabled = false;
       }
     })
     .catch(error => {
       console.error('Error:', error);
       alert('خطایی رخ داد. لطفاً دوباره تلاش کنید.');
-    })
-    .finally(() => {
       button.innerHTML = originalText;
       button.disabled = false;
     });
+  });
+
+  // بررسی وجود فلگ نوتیفیکیشن بعد از بارگذاری صفحه
+  window.addEventListener('load', function() {
+    if (localStorage.getItem('showCartNotification') === 'true') {
+      // حذف فلگ
+      localStorage.removeItem('showCartNotification');
+      // نمایش نوتیفیکیشن
+      setTimeout(() => {
+        notification.classList.remove('hidden');
+        // مخفی کردن نوتیفیکیشن بعد از 5 ثانیه
+        setTimeout(() => {
+          notification.classList.add('hidden');
+        }, 5000);
+      }, 500); // تاخیر کوتاه برای اطمینان از بارگذاری کامل
+    }
   });
 
   // افکت پارالکس برای پس‌زمینه
@@ -325,27 +343,27 @@
     document.body.style.backgroundPosition = `center ${rate}px`;
   });
 
+  // اسکرول خودکار محصولات مرتبط
   const relatedProducts = document.getElementById('related-products');
-if (relatedProducts) {
-    const scrollAmount = 200; // مقدار اسکرول در هر مرحله
-    let direction = 1; // جهت اولیه
-    let lastScrollLeft = relatedProducts.scrollLeft; // موقعیت اسکرول قبلی
+  if (relatedProducts) {
+    const scrollAmount = 200;
+    let direction = 1;
+    let lastScrollLeft = relatedProducts.scrollLeft;
 
     setInterval(() => {
-        const currentScrollLeft = relatedProducts.scrollLeft;
-        // اگر به انتها یا ابتدا رسیدیم، جهت را معکوس می‌کنیم
-        if (direction > 0 && currentScrollLeft <= lastScrollLeft) {
-            direction = -1;
-        } else if (direction < 0 && currentScrollLeft >= lastScrollLeft) {
-            direction = 1;
-        }
-        lastScrollLeft = currentScrollLeft;
+      const currentScrollLeft = relatedProducts.scrollLeft;
+      if (direction > 0 && currentScrollLeft <= lastScrollLeft) {
+        direction = -1;
+      } else if (direction < 0 && currentScrollLeft >= lastScrollLeft) {
+        direction = 1;
+      }
+      lastScrollLeft = currentScrollLeft;
 
-        relatedProducts.scrollBy({
-            left: direction * scrollAmount,
-            behavior: 'smooth'
-        });
+      relatedProducts.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth'
+      });
     }, 3000);
-}
+  }
 </script>
 {% endblock %}

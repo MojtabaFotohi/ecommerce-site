@@ -2,54 +2,265 @@
 {% load humanize %}
 {% block title %}سبد خرید{% endblock %}
 {% block content %}
-<div class="container mx-auto p-6">
-  <h1 class="text-2xl font-bold mb-6">سبد خرید شما</h1>
+<div class="min-h-screen bg-gradient-to-br from-[#D2D0A0] via-[#9EBC8A] to-[#73946B] py-4 px-2 sm:py-8 sm:px-4">
+  <div class="container mx-auto max-w-7xl">
+    <!-- Header Section -->
+    <div class="text-center mb-6 sm:mb-8">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#537D5D] mb-2">🛒 سبد خرید شما</h1>
+      <div class="w-16 sm:w-24 h-1 bg-[#537D5D] mx-auto rounded-full"></div>
+    </div>
 
-  {% if cart %}
-    <table class="w-full border-collapse bg-white shadow rounded-lg">
-      <thead>
-        <tr class="bg-gray-100">
-          <th class="p-3 text-right">محصول</th>
-          <th class="p-3 text-right">تعداد</th>
-          <th class="p-3 text-right">قیمت واحد</th>
-          <th class="p-3 text-right">قیمت کل</th>
-          <th class="p-3 text-right">حذف</th>
-        </tr>
-      </thead>
-      <tbody>
+    {% if cart %}
+      <!-- Desktop/Tablet Table View (hidden on mobile) -->
+      <div class="hidden lg:block bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden mb-8">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-[#537D5D] text-white">
+                <th class="p-3 xl:p-4 text-right font-semibold text-sm xl:text-base">محصول</th>
+                <th class="p-3 xl:p-4 text-right font-semibold text-sm xl:text-base">تعداد</th>
+                <th class="p-3 xl:p-4 text-right font-semibold text-sm xl:text-base">قیمت واحد</th>
+                <th class="p-3 xl:p-4 text-right font-semibold text-sm xl:text-base">قیمت کل</th>
+                <th class="p-3 xl:p-4 text-right font-semibold text-sm xl:text-base">عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart %}
+                <tr class="border-b border-[#D2D0A0]/30 hover:bg-[#D2D0A0]/20 transition-all duration-300">
+                  <td class="p-3 xl:p-4">
+                    <div class="flex items-center gap-2 xl:gap-3">
+                      <div class="w-10 h-10 xl:w-12 xl:h-12 bg-[#9EBC8A] rounded-lg flex items-center justify-center">
+                       <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" 
+                           class="w-10 h-10 object-cover transition-transform duration-500 group-hover:scale-110">
+                      </div>
+                      <span class="font-medium text-[#537D5D] text-sm xl:text-base">{{ item.product.title }}</span>
+                    </div>
+                  </td>
+                  <td class="p-3 xl:p-4">
+                    <form action="{% url 'cart:add' item.product.id %}" method="post" class="flex items-center gap-2" onsubmit="return false;">
+                      {% csrf_token %}
+                      <div class="flex items-center bg-[#D2D0A0]/30 rounded-lg overflow-hidden">
+                        {{ item.update_quantity_form.quantity }}
+                        {{ item.update_quantity_form.override }}
+                      </div>
+                      <button type="button" onclick="this.closest('form').onsubmit=null; this.closest('form').submit();" 
+                              class="bg-[#73946B] text-white px-2 xl:px-3 py-1 rounded-lg hover:bg-[#537D5D] transition-colors duration-300 text-xs xl:text-sm">
+                        ✓
+                      </button>
+                    </form>
+                  </td>
+                  <td class="p-3 xl:p-4">
+                    <span class="font-semibold text-[#537D5D] text-sm xl:text-base">{{ item.price|intcomma }}</span>
+                    <span class="text-xs xl:text-sm text-gray-600 mr-1">تومان</span>
+                  </td>
+                  <td class="p-3 xl:p-4">
+                    <span class="font-bold text-[#73946B] text-base xl:text-lg">{{ item.total_price|intcomma }}</span>
+                    <span class="text-xs xl:text-sm text-gray-600 mr-1">تومان</span>
+                  </td>
+                  <td class="p-3 xl:p-4">
+                    <a href="{% url 'cart:remove' item.product.id %}" 
+                       class="inline-flex items-center justify-center w-8 h-8 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors duration-300">
+                      🗑️
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mobile Card View (visible only on mobile) -->
+      <div class="lg:hidden space-y-3 sm:space-y-4 mb-6 sm:mb-8">
         {% for item in cart %}
-          <tr>
-            <td class="p-3">{{ item.product.title }}</td>
-            <td class="p-3">
-              <form action="{% url 'cart:add' item.product.id %}" method="post" class="inline">
-                {% csrf_token %}
-                {{ item.update_quantity_form.quantity }}
-                {{ item.update_quantity_form.override }}
-                <button type="submit" class="text-blue-600 hover:underline">بروزرسانی</button>
-              </form>
-            </td>
-            <td class="p-3">{{ item.price|intcomma }} تومان</td>
-            <td class="p-3">{{ item.total_price|intcomma }} تومان</td>
-            <td class="p-3">
-              <a href="{% url 'cart:remove' item.product.id %}" class="text-red-600 hover:underline">حذف</a>
-            </td>
-          </tr>
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-[#D2D0A0]/50 p-3 sm:p-4">
+            <!-- Product Info Header -->
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-[#9EBC8A] rounded-lg flex items-center justify-center flex-shrink-0">
+                  <span class="text-white font-bold text-sm sm:text-base">📦</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-semibold text-[#537D5D] text-sm sm:text-base leading-tight truncate">{{ item.product.title }}</h3>
+                  <p class="text-xs sm:text-sm text-gray-500 mt-1">{{ item.price|intcomma }} تومان</p>
+                </div>
+              </div>
+              <a href="{% url 'cart:remove' item.product.id %}" 
+                 class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition-colors flex-shrink-0 ml-2">
+                <span class="text-sm">🗑️</span>
+              </a>
+            </div>
+            
+            <!-- Quantity and Total -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+              <!-- Quantity Section -->
+              <div class="w-full sm:w-auto">
+                <form action="{% url 'cart:add' item.product.id %}" method="post" class="flex items-center gap-2" onsubmit="return false;">
+                  {% csrf_token %}
+                  <label class="text-xs sm:text-sm text-[#537D5D] font-medium flex-shrink-0">تعداد:</label>
+                  <div class="flex items-center gap-2">
+                    <div class="bg-[#D2D0A0]/30 rounded-lg overflow-hidden">
+                      {{ item.update_quantity_form.quantity }}
+                      {{ item.update_quantity_form.override }}
+                    </div>
+                    <button type="button" onclick="this.closest('form').onsubmit=null; this.closest('form').submit();" 
+                            class="bg-[#73946B] text-white px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm hover:bg-[#537D5D] transition-colors whitespace-nowrap">
+                      بروز
+                    </button>
+                  </div>
+                </form>
+              </div>
+              
+              <!-- Total Price -->
+              <div class="text-left w-full sm:w-auto">
+                <p class="text-xs sm:text-sm text-gray-600">جمع کل:</p>
+                <p class="font-bold text-[#73946B] text-base sm:text-lg">{{ item.total_price|intcomma }} تومان</p>
+              </div>
+            </div>
+          </div>
         {% endfor %}
-      </tbody>
-    </table>
+      </div>
 
-    <div class="text-left mt-4 font-semibold">
-      مجموع کل: {{ cart.get_total_price|intcomma }} تومان
-    </div>
+      <!-- Total and Checkout Section -->
+      <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8">
+        <div class="flex flex-col items-center gap-4 sm:gap-6">
+          <!-- Total Amount -->
+          <div class="text-center w-full">
+            <h2 class="text-base sm:text-lg md:text-xl font-semibold text-[#537D5D] mb-2">💰 مجموع کل سفارش</h2>
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-[#73946B]">
+              {{ cart.get_total_price|intcomma }} 
+              <span class="text-sm sm:text-base md:text-lg text-gray-600">تومان</span>
+            </div>
+          </div>
+          
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
+            <a href="{% url 'products:product_list' %}" 
+               class="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-[#9EBC8A] text-white rounded-xl font-semibold hover:bg-[#73946B] transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base">
+              🛍️  بازگشت به فروشگاه
+            </a>
+            <a href="{% url 'payment:checkout' %}" 
+               class="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-[#73946B] to-[#537D5D] text-white rounded-xl font-semibold hover:from-[#537D5D] hover:to-[#73946B] transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base">
+              🚀 تسویه حساب
+            </a>
+          </div>
+        </div>
+      </div>
 
-    <div class="text-left mt-6">
-      <a href="{% url 'payment:checkout' %}" class="bg-green-600 text-white py-2 px-4 rounded-lg shadow hover:bg-green-700 transition">
-        ادامه فرایند خرید
-      </a>
-    </div>
-  {% else %}
-    <p class="text-gray-600">سبد خرید شما خالی است.</p>
-    <a href="{% url 'products:product_list' %}" class="text-blue-600 hover:underline">بازگشت به فروشگاه</a>
-  {% endif %}
+    {% else %}
+      <!-- Empty Cart Section -->
+      <div class="text-center">
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-6 sm:p-8 md:p-12 max-w-sm sm:max-w-md mx-auto">
+          <div class="text-4xl sm:text-6xl md:text-8xl mb-4 sm:mb-6">🛒</div>
+          <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-[#537D5D] mb-3 sm:mb-4">سبد خرید شما خالی است!</h2>
+          <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">هنوز هیچ محصولی به سبد خرید خود اضافه نکرده‌اید.</p>
+          <a href="{% url 'products:product_list' %}" 
+             class="inline-flex items-center justify-center px-6 sm:px-8 py-2 sm:py-3 bg-gradient-to-r from-[#9EBC8A] to-[#73946B] text-white rounded-xl font-semibold hover:from-[#73946B] hover:to-[#537D5D] transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base">
+            🛍️ شروع خرید
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
 </div>
+
+<style>
+  /* Custom styles for form inputs - Mobile First */
+  input[type="number"] {
+    width: 3rem;
+    text-align: center;
+    border: 1px solid #D2D0A0;
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    background: white;
+    color: #537D5D;
+    font-weight: 500;
+  }
+  
+  input[type="number"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #73946B;
+    border-color: transparent;
+  }
+  
+  /* Larger screens */
+  @media (min-width: 640px) {
+    input[type="number"] {
+      width: 4rem;
+      padding: 0.375rem 0.5rem;
+      font-size: 1rem;
+    }
+  }
+  
+  input[type="hidden"] {
+    display: none;
+  }
+  
+  /* Responsive container improvements */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Mobile specific optimizations */
+  @media (max-width: 639px) {
+    .min-h-screen {
+      min-height: 100vh;
+    }
+    
+    /* Better spacing for small screens */
+    .space-y-3 > * + * {
+      margin-top: 0.75rem;
+    }
+    
+    /* Ensure buttons are touch-friendly */
+    button, a {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    /* Text truncation for very small screens */
+    @media (max-width: 374px) {
+      h1 {
+        font-size: 1.25rem;
+      }
+      
+      .text-xl {
+        font-size: 1.125rem;
+      }
+    }
+  }
+  
+  /* Smooth animations */
+  * {
+    transition: all 0.3s ease;
+  }
+  
+  /* Loading state for forms */
+  form.loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+// Prevent form resubmission and add loading states
+document.addEventListener('DOMContentLoaded', function() {
+  const forms = document.querySelectorAll('form[action*="cart:add"]');
+  
+  forms.forEach(form => {
+    form.addEventListener('submit', function(e) {
+      // Add loading state
+      this.classList.add('loading');
+      
+      // Re-enable after a short delay to prevent multiple submissions
+      setTimeout(() => {
+        this.classList.remove('loading');
+      }, 1000);
+    });
+  });
+});
+</script>
 {% endblock %}
