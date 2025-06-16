@@ -1,11 +1,223 @@
 {% extends 'base.html' %}
-{% load humanize %}
+{% load static humanize %}
 {% block title %}پرداخت موفق{% endblock %}
-
 {% block content %}
 <div class="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow mt-10 text-center">
   <h2 class="text-3xl font-bold text-[#688C66] mb-6">پرداخت با موفقیت انجام شد 🎉</h2>
   <p>سفارش شماره {{ order.id }} با موفقیت ثبت شد.</p>
-  <a href="{% url 'pages:home' %}" class="mt-6 inline-block bg-[#45694E] hover:bg-[#D2D0A0] text-white hover:text-black font-bold py-2 px-4 rounded-lg">بازگشت به صفحه اصلی</a>
+  
+  <!-- دکمه چاپ فاکتور -->
+  <button id="print-invoice" class="mt-6 inline-block bg-[#87CEEB] hover:bg-[#5CACEE] text-white font-bold py-2 px-4 rounded-lg transition-colors duration-300">چاپ فاکتور</button>
+  
+  <!-- دکمه بازگشت به صفحه اصلی -->
+  <a href="{% url 'pages:home' %}" class="mt-6 inline-block bg-[#45694E] hover:bg-[#D2D0A0] text-white hover:text-black font-bold py-2 px-4 rounded-lg transition-colors duration-300">بازگشت به صفحه اصلی</a>
 </div>
+
+<!-- بارگذاری jsPDF و autoTable -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+// تبدیل ArrayBuffer به Base64
+function arrayBufferToBase64(buffer) {
+  let binary = '';
+  const bytes = new Uint8Array(buffer);
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return window.btoa(binary);
+}
+
+document.getElementById('print-invoice').addEventListener('click', async function() {
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+    // ۱) بارگذاری و ثبت فونت فارسی
+    const fontUrl = "{% static 'fonts/Vazir.ttf' %}";
+    const resp = await fetch(fontUrl);
+    const buf = await resp.arrayBuffer();
+    const base64 = arrayBufferToBase64(buf);
+    doc.addFileToVFS('Vazir.ttf', base64);
+    doc.addFont('Vazir.ttf', 'Vazir', 'normal');
+    doc.setFont('Vazir');
+
+    // اطلاعات سفارش
+    const orderInfo = {
+      id: '{{ order.id }}',
+      date: new Date().toLocaleString('fa-IR'),
+      customerName: '{{ request.user.username|default:"نامشخص"|escapejs }}',
+      customerPhone :'{{ request.user.userprofile.phone|default:"نامشخص"|escapejs }}',
+      customerEmail: '{{ order.user.email|default:"نامشخص"|escapejs }}',
+      customerAddress: '{{ request.user.addresses.first.title}} : {{ request.user.addresses.first.country}} - {{ request.user.addresses.first.city}} - {{ request.user.addresses.first.street}} - {{ request.user.addresses.first.postal_code}}',
+      totalPrice: '{{ order.get_total_cost|intcomma }}',
+      paymentStatus: 'پرداخت شده'
+    };
+
+    // محصولات
+    const products = [
+      {% for item in order.items.all %}
+      {
+        title: '{{ item.product.title|escapejs }}',
+        quantity: {{ item.quantity }},
+        price: '{{ item.price|intcomma }}',
+        total: '{{ item.get_cost|intcomma }}'
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    // پالت رنگ
+    const colors = {
+      primary: [72, 105, 78],
+      secondary: [135, 206, 235],
+      accent: [210, 208, 160],
+      dark: [44, 62, 80],
+      light: [236, 240, 241],
+      success: [39, 174, 96],
+      text: [52, 73, 94]
+    };
+
+    // هدر
+    doc.setFillColor(...colors.primary);
+    doc.rect(0, 0, 210, 40, 'F');
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(24);
+    doc.text('فاکتور فروش چوبینه', 105, 20, { align: 'center' });
+
+
+    let y = 50;
+
+
+    function toEnglishNumbers(str) {
+      return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    }
+    const dateTimeFa = new Date().toLocaleString('fa-IR');
+    const dateTimeEn = toEnglishNumbers(dateTimeFa);
+
+
+
+
+
+
+    // بلوک اطلاعات سفارش
+    doc.setFillColor(...colors.light);
+    doc.rect(10, y, 190, 25, 'F');
+    doc.setTextColor(...colors.dark);
+    doc.setFontSize(12);
+    doc.text(`شماره سفارش: ${orderInfo.id}`, 195, y+8, { align: 'right' });
+    doc.text(`تاریخ: ${dateTimeEn}`, 195, y+18, { align: 'right' });
+    doc.setTextColor(...colors.success);
+    doc.setFontSize(10);
+    doc.text(`وضعیت: ${orderInfo.paymentStatus}`, 15, y+18);
+    y += 35;
+
+    // بلوک مشخصات مشتری: عناوین سمت راست، مقادیر مقابل
+    doc.setFillColor(...colors.secondary);
+    doc.rect(10, y, 190, 8, 'F');
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(14);
+    doc.text('مشخصات مشتری', 195, y+6, { align: 'right' });
+
+    y += 15;
+    doc.setTextColor(...colors.text);
+    doc.setFontSize(11);
+    // ستون عناوین: x=140, align right
+    // ستون مقادیر: x=150, align left
+    doc.text(':نام', 200, y, { align: 'right' });
+    doc.text(orderInfo.customerName, 185, y, { align: 'right' });
+    y += 7;
+    doc.text(':تلفن', 200, y, { align: 'right' });
+    doc.text(orderInfo.customerPhone, 185, y, { align: 'right' });
+    y += 7;
+    doc.text(':ایمیل', 200, y, { align: 'right' });
+    doc.text(orderInfo.customerEmail, 185, y, { align: 'right' });
+    y += 7;
+    doc.text(':آدرس', 200, y, { align: 'right' });
+    doc.text(orderInfo.customerAddress, 185, y, { align: 'right' });
+    y += 15;
+
+    // عنوان جدول
+    doc.setFillColor(...colors.accent);
+    doc.rect(10, y, 190, 8, 'F');
+    doc.setTextColor(...colors.dark);
+    doc.setFontSize(14);
+    doc.text('جزئیات محصولات', 195, y+6, { align: 'right' });
+    y += 15;
+
+    // داده جدول
+    const tableData = products.map((p,i)=>[
+      (i+1).toString(), p.title, p.quantity.toString(),
+      `${p.price} تومان`, `${p.total} تومان`
+    ]);
+
+    doc.autoTable({
+      startY: y,
+      head: [['ردیف','نام محصول','تعداد','قیمت واحد','قیمت کل']],
+      body: tableData,
+      styles: {
+        font: 'Vazir',
+        fontSize: 10,
+        textColor: colors.text,
+        cellPadding: 4,
+        overflow: 'ellipsize',    // کوتاه‌سازی متن به جای شکست خط
+      },
+      headStyles: {
+        fillColor: colors.primary,
+        textColor: [255,255,255],
+        halign: 'center'
+      },
+      alternateRowStyles: {
+        fillColor: colors.light
+      },
+      columnStyles: {
+        0: { halign: 'center', cellWidth: 20 },   // «ردیف» پهنای کافی دارد
+        1: { halign: 'right', cellWidth: 50 },
+        2: { halign: 'center', cellWidth: 20 },
+        3: { halign: 'center', cellWidth: 50 },
+        4: { halign: 'center', cellWidth: 50 },
+      },
+      margin: { left: 10, right: 10 }
+    });
+
+    // جمع‌بندی نهایی
+    y = doc.lastAutoTable.finalY + 15;
+    doc.setDrawColor(...colors.primary);
+    doc.setLineWidth(1);
+    doc.line(10, y, 200, y);
+    y += 10;
+
+    doc.setFillColor(...colors.success);
+    doc.rect(105, y, 95, 15, 'F');
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(16);
+    doc.text(`مجموع کل: ${orderInfo.totalPrice} تومان`, 195, y+10, { align: 'right' });
+    y += 25;
+
+    // فوتر
+    doc.setTextColor(...colors.text);
+    doc.setFontSize(9);
+    doc.text('با تشکر از خرید شما', 105, y+10, { align: 'center' });
+    doc.text('این فاکتور به صورت الکترونیکی تولید شده است', 105, y+17, { align: 'center' });
+    doc.setFillColor(...colors.primary);
+    doc.rect(0, 287, 210, 10, 'F');
+
+
+
+
+
+    // ذخیره PDF
+    doc.save(`فاکتور_سفارش_${orderInfo.id}.pdf`);
+
+  } catch (error) {
+    console.error('خطا در ایجاد PDF:', error);
+    alert('خطا در ایجاد فاکتور. لطفاً صفحه را رفرش کرده و دوباره تلاش کنید.');
+  }
+});
+</script>
+
+<style>
+.transition-colors {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+</style>
 {% endblock %}
